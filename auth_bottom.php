@@ -1,8 +1,9 @@
         </div>
-    </div>
-</div>
+        </div>
+        </div>
 
-<footer class="credit">Video: Taryn Elliott · Pexels</footer>
-<script src="auth.js"></script>
-</body>
-</html>
+        <footer class="credit">Develop by A11</footer>
+        <script src="auth.js"></script>
+        </body>
+
+        </html>
