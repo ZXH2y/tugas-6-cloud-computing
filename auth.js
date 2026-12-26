@@ -3,7 +3,7 @@
     const card = document.getElementById('card3d');
     if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const MAX = 10.5;           // derajat kemiringan maksimum
+    const MAX = 8;             // derajat kemiringan maksimum
     const STIFFNESS = 150, DAMPING = 15;
     let target = { x: 0, y: 0 }, pos = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
     let last = performance.now(), running = false;
@@ -33,6 +33,8 @@
         const r = card.getBoundingClientRect();
         target.x = (e.clientX - r.left) / r.width - 0.5;
         target.y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--sx', ((target.x + 0.5) * 100) + '%');
+        card.style.setProperty('--sy', ((target.y + 0.5) * 100) + '%');
         kick();
     });
     card.addEventListener('mouseleave', () => { target.x = 0; target.y = 0; kick(); });
