@@ -112,18 +112,27 @@ body.auth-page {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  /* kabut putih tipis: naikkan angka terakhir supaya lebih putih */
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.8),
-    rgba(226, 238, 245, 0.62)
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.08)
   );
-  backdrop-filter: blur(22px) saturate(120%) brightness(1.2);
-  -webkit-backdrop-filter: blur(22px) saturate(120%) brightness(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px) saturate(130%) brightness(0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(130%) brightness(0.8);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow:
-    0 30px 60px -15px rgba(15, 30, 50, 0.5),
-    inset 0 1px 0 #fff,
-    inset 0 0 40px rgba(255, 255, 255, 0.45);
+    0 30px 60px -15px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+/* Butiran embun di permukaan kaca: atur opacity untuk menebalkan / menipiskan */
+.card-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("assets/embun.svg") top center;
+  opacity: 0.85;
 }
 
 /* Kilau yang mengikuti mouse */
@@ -136,7 +145,7 @@ body.auth-page {
   transition: opacity 0.3s;
   background: radial-gradient(
     circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.22),
     transparent 55%
   );
 }
@@ -146,7 +155,7 @@ body.auth-page {
 
 .card-content {
   position: relative;
-  color: #0f172a;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -166,12 +175,13 @@ body.auth-page {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 .card-head p {
   margin: 0.3rem 0 0;
   font-size: 0.9rem;
   font-weight: 400;
-  color: #334155;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .z40 {
@@ -192,15 +202,15 @@ body.auth-page {
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 999px;
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.5);
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.2);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   transition:
     background 0.2s,
     transform 0.2s;
 }
 .round-link:hover {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.3);
   transform: translateZ(40px) scale(1.1) rotate(2.5deg);
 }
 .round-link:active {
@@ -224,7 +234,7 @@ body.auth-page {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #1e293b;
+  color: #fff;
 }
 
 .field input,
@@ -235,9 +245,9 @@ body.auth-page {
   border-radius: 0.75rem;
   font: inherit;
   font-size: 0.95rem;
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.25);
+  color: #fff;
+  background: rgba(10, 20, 40, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
   outline: none;
   transition:
     background 0.2s,
@@ -246,14 +256,14 @@ body.auth-page {
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #536174;
+  color: rgba(255, 255, 255, 0.7);
 }
 .field input:focus,
 .field textarea:focus {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(10, 20, 40, 0.5);
   box-shadow:
-    inset 0 0 0 1px #3b82f6,
-    0 0 0 4px rgba(59, 130, 246, 0.25);
+    inset 0 0 0 1px rgba(147, 197, 253, 0.9),
+    0 0 0 4px rgba(96, 165, 250, 0.2);
 }
 
 .btn-glass {
@@ -289,16 +299,16 @@ body.auth-page {
   margin: 0.25rem 0 0;
   text-align: center;
   font-size: 0.85rem;
-  color: #334155;
+  color: rgba(255, 255, 255, 0.92);
 }
 .alt-link a {
-  color: #0f172a;
+  color: #fff;
   font-weight: 700;
   text-decoration: none;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 }
 .alt-link a:hover {
-  border-color: #0f172a;
+  border-color: #fff;
 }
 
 .alert {
@@ -308,14 +318,12 @@ body.auth-page {
   font-size: 0.85rem;
 }
 .alert.error {
-  color: #7f1d1d;
-  background: rgba(254, 202, 202, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(252, 165, 165, 0.5);
 }
 .alert.info {
-  color: #14532d;
-  background: rgba(187, 247, 208, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(22, 163, 74, 0.4);
+  background: rgba(22, 163, 74, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(134, 239, 172, 0.5);
 }
 
 @media (max-width: 480px) {

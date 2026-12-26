@@ -39,14 +39,14 @@ body.app-page {
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #fff;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  background: rgba(15, 23, 42, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   transition: background 0.2s;
 }
 .nav-pill:hover {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.3);
 }
 
 /* ---------- Panel kaca ---------- */
@@ -61,7 +61,7 @@ body.app-page {
 }
 .panel-content {
   position: relative;
-  color: #0f172a;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -75,8 +75,8 @@ body.app-page {
 .table-wrap {
   overflow-x: auto;
   border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.18);
+  background: rgba(10, 20, 40, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 .table-wrap table {
   width: 100%;
@@ -88,13 +88,13 @@ body.app-page {
   padding: 0.8rem 1rem;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 .table-wrap th {
   font-size: 0.8rem;
   letter-spacing: 0.02em;
-  color: #1e293b;
-  background: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
 }
 .table-wrap td:last-child {
   min-width: 12rem;
@@ -104,7 +104,7 @@ body.app-page {
   border-bottom: 0;
 }
 .table-wrap tbody tr:hover {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* ---------- Form edit ---------- */
@@ -114,8 +114,8 @@ body.app-page {
 }
 .btn-glass.danger {
   margin-top: 0;
-  background: #c62828;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  background: rgba(220, 38, 38, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(252, 165, 165, 0.5);
 }
 
 @media (max-width: 480px) {
