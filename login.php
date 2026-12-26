@@ -23,15 +23,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $judul = 'Login';
-include('header.php');
+$subjudul = 'Masuk ke Buku Pesan Mahasiswa';
+include('auth_top.php');
 ?>
-<h1>Login</h1>
-<?php if (!empty($_GET['msg'])): ?><p class="info"><?= e($_GET['msg']) ?></p><?php endif; ?>
-<?php if ($error): ?><p class="error"><?= e($error) ?></p><?php endif; ?>
-<form method="post">
-    <label>NIM <input type="text" name="nim" value="<?= e($nim) ?>" required></label>
-    <label>Password <input type="password" name="password" required></label>
-    <button type="submit">Login</button>
+<form method="post" class="auth-form">
+    <?php if (!empty($_GET['msg'])): ?><p class="alert info"><?= e($_GET['msg']) ?></p><?php endif; ?>
+    <?php if ($error): ?><p class="alert error"><?= e($error) ?></p><?php endif; ?>
+
+    <label class="field"><span>NIM</span>
+        <input type="text" name="nim" placeholder="Masukkan NIM" value="<?= e($nim) ?>" required autofocus>
+    </label>
+    <label class="field"><span>Password</span>
+        <input type="password" name="password" placeholder="••••••••" required>
+    </label>
+    <button type="submit" class="btn-glass">Login</button>
+    <p class="alt-link">Belum punya akun? <a href="register.php">Daftar</a></p>
 </form>
-<p>Belum punya akun? <a href="register.php">Daftar</a></p>
-<?php include('footer.php'); ?>
+<?php include('auth_bottom.php'); ?>

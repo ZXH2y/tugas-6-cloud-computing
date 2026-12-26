@@ -31,16 +31,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $judul = 'Daftar';
-include('header.php');
+$subjudul = 'Buat akun mahasiswa baru';
+include('auth_top.php');
 ?>
-<h1>Daftar Mahasiswa</h1>
-<?php if ($error): ?><p class="error"><?= e($error) ?></p><?php endif; ?>
-<form method="post">
-    <label>Nama <input type="text" name="nama" maxlength="100" value="<?= e($nama) ?>" required></label>
-    <label>NIM <input type="text" name="nim" maxlength="20" value="<?= e($nim) ?>" required></label>
-    <label>Password <input type="password" name="password" minlength="6" required></label>
-    <label>Pesan <textarea name="pesan" rows="4"><?= e($pesan) ?></textarea></label>
-    <button type="submit">Daftar</button>
-</form>
-<p>Sudah punya akun? <a href="login.php">Login</a></p>
-<?php include('footer.php'); ?>
+                <form method="post" class="auth-form">
+                    <?php if ($error): ?><p class="alert error"><?= e($error) ?></p><?php endif; ?>
+
+                    <label class="field"><span>Nama</span>
+                        <input type="text" name="nama" maxlength="100" placeholder="Nama lengkap" value="<?= e($nama) ?>" required autofocus>
+                    </label>
+                    <label class="field"><span>NIM</span>
+                        <input type="text" name="nim" maxlength="20" placeholder="Contoh: 223280019" value="<?= e($nim) ?>" required>
+                    </label>
+                    <label class="field"><span>Password</span>
+                        <input type="password" name="password" minlength="6" placeholder="Minimal 6 karakter" required>
+                    </label>
+                    <label class="field"><span>Pesan</span>
+                        <textarea name="pesan" rows="3" placeholder="Tulis pesan kamu..."><?= e($pesan) ?></textarea>
+                    </label>
+                    <button type="submit" class="btn-glass">Daftar</button>
+                    <p class="alt-link">Sudah punya akun? <a href="login.php">Login</a></p>
+                </form>
+<?php include('auth_bottom.php'); ?>
