@@ -3,18 +3,18 @@ include('connection.php');
 $stmt = $pdo->query("SELECT id, nim, nama, pesan FROM mahasiswa ORDER BY id DESC");
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$judul = 'Daftar Pesan Mahasiswa';
+$judul = 'Daftar Pesan';
+$subjudul = 'Pesan dari mahasiswa Umpar One Day';
 include('header.php');
 ?>
-<h1>Daftar Pesan Mahasiswa</h1>
-
 <?php if (!empty($_GET['msg'])): ?>
-    <p class="info"><?= e($_GET['msg']) ?></p>
+    <p class="alert info"><?= e($_GET['msg']) ?></p>
 <?php endif; ?>
 
 <?php if (!$rows): ?>
-    <p>Belum ada data. <a href="register.php">Daftar sekarang</a>.</p>
+    <p class="alt-link">Belum ada data. <a href="register.php">Daftar sekarang</a>.</p>
 <?php else: ?>
+    <div class="table-wrap">
     <table>
         <thead>
             <tr>
@@ -35,5 +35,6 @@ include('header.php');
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 <?php endif; ?>
 <?php include('footer.php'); ?>

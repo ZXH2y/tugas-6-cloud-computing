@@ -1,16 +1,130 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #222; }
-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1f3a5f; color: #fff; }
-nav a { color: #fff; text-decoration: none; margin-left: 16px; }
-nav .brand { font-weight: bold; margin-left: 0; }
-main { max-width: 860px; margin: 32px auto; padding: 24px; background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px; border-bottom: 1px solid #e3e6ea; text-align: left; vertical-align: top; }
-th { background: #eef2f6; }
-form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin-bottom: 16px; }
-label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-input, textarea { padding: 8px; border: 1px solid #c8ced6; border-radius: 4px; font: inherit; font-weight: normal; }
-button { padding: 10px; border: 0; border-radius: 4px; background: #1f3a5f; color: #fff; font: inherit; cursor: pointer; }
-button.danger { background: #b3261e; }
-.error { color: #b3261e; background: #fdecea; padding: 8px 12px; border-radius: 4px; }
-.info { color: #1e5e2e; background: #e6f4ea; padding: 8px 12px; border-radius: 4px; }
+/* Tambahan untuk halaman dalam (index & edit).
+   Warna kartu, input, tombol, dan alert diatur di auth.css. */
+
+body.app-page {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2rem;
+  padding: 1.25rem 1rem 3.5rem;
+}
+
+/* ---------- Navigasi ---------- */
+.topbar {
+  width: min(60rem, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.topbar .brand {
+  position: static;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nav-user {
+  margin-right: 0.4rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.nav-pill {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(15, 23, 42, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transition: background 0.2s;
+}
+.nav-pill:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Panel kaca ---------- */
+.panel {
+  position: relative;
+  width: min(60rem, 100%);
+  border-radius: 1.5rem;
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.panel.narrow {
+  width: min(26rem, 100%);
+}
+.panel-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 1.75rem 1.75rem;
+}
+.panel .alt-link {
+  margin: 0;
+}
+
+/* ---------- Tabel ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: rgba(10, 20, 40, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.table-wrap th {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+}
+.table-wrap td:last-child {
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}
+.table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table-wrap tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Form edit ---------- */
+.field input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-glass.danger {
+  margin-top: 0;
+  background: rgba(220, 38, 38, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(252, 165, 165, 0.5);
+}
+
+@media (max-width: 480px) {
+  .panel-content {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
