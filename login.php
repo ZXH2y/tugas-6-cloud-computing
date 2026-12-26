@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $judul = 'Login';
-$subjudul = 'Masuk ke Buku Pesan Mahasiswa';
+$subjudul = 'Umpar One day';
 include('auth_top.php');
 ?>
 <form method="post" class="auth-form">
